@@ -3,92 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Megamania Remake</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Megamania Arcade Remix - Pixel art space shooter arcade game">
+    <title>MEGAMANIA — Arcade Remix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%; height: 100%;
+            background: #02020a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        #c { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    </style>
 </head>
 <body>
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
-
-        <!-- HUD -->
-        <div id="hud-top">
-            <div class="hud-item hud-score">
-                <span class="hud-label">SCORE</span>
-                <span id="score" class="hud-value">0000</span>
-            </div>
-            <div class="hud-item hud-level">
-                <span class="hud-label">LEVEL</span>
-                <span id="level" class="hud-value">1</span>
-            </div>
-            <div class="hud-item hud-lives">
-                <span class="hud-label">LIVES</span>
-                <span id="lives" class="hud-value">♥♥♥</span>
-            </div>
-        </div>
-
-        <div id="hud-bottom">
-            <div id="energy-container">
-                <span id="energy-label">⚡ ENERGY</span>
-                <div id="energy-bar-bg">
-                    <div id="energy-bar"></div>
-                    <div id="energy-glow"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pause Button -->
-        <button id="pause-btn" aria-label="Pausar">⏸</button>
-
-        <!-- Pause Overlay -->
-        <div id="pause-overlay" class="overlay hidden">
-            <div class="overlay-box">
-                <h2>⏸ PAUSADO</h2>
-                <button class="menu-btn" id="resume-btn">▶ CONTINUAR</button>
-            </div>
-        </div>
-
-        <!-- Start Screen -->
-        <div id="start-overlay" class="overlay">
-            <div class="overlay-box start-box">
-                <div class="title-wrap">
-                    <h1>MEGAMANIA</h1>
-                    <div class="title-sub">✦ ARCADE REMIX ✦</div>
-                </div>
-                <p class="tagline">Destrua todas as ondas de inimigos!</p>
-                <div class="controls-info">
-                    <p>🖥️ ← → Mover &nbsp;|&nbsp; Espaço Atirar &nbsp;|&nbsp; P Pausar</p>
-                    <p>📱 Toque nos botões abaixo</p>
-                </div>
-                <button class="menu-btn glow-btn" id="start-btn">🚀 INICIAR</button>
-            </div>
-        </div>
-
-        <!-- Level Transition Overlay -->
-        <div id="level-overlay" class="overlay hidden">
-            <div class="overlay-box level-box">
-                <h2 id="level-title">LEVEL 2</h2>
-                <p id="level-enemy-name">BOLACHAS</p>
-            </div>
-        </div>
-
-        <!-- Game Over Overlay -->
-        <div id="gameover-overlay" class="overlay hidden">
-            <div class="overlay-box">
-                <h2>💥 GAME OVER</h2>
-                <p class="final-score-label">Score Final</p>
-                <div class="final-score-value" id="final-score">0</div>
-                <button class="menu-btn glow-btn" id="restart-btn">🔄 JOGAR NOVAMENTE</button>
-            </div>
-        </div>
-
-        <!-- Mobile Controls -->
-        <div id="mobile-controls">
-            <button id="btn-left" class="ctrl-btn" aria-label="Esquerda">◀</button>
-            <button id="btn-fire" class="ctrl-btn fire-btn" aria-label="Atirar">✦</button>
-            <button id="btn-right" class="ctrl-btn" aria-label="Direita">▶</button>
-        </div>
-    </div>
-
+    <canvas id="c"></canvas>
+    <script src="audio.js"></script>
+    <script src="sprites.js"></script>
     <script src="game.js"></script>
 </body>
 </html>
