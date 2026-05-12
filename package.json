@@ -1,0 +1,24 @@
+{
+  "name": "megamania-arcade-remix",
+  "version": "1.0.0",
+  "description": "Um remake moderno e refinado do clássico Megamania do Atari, com estética Arcade Remix e gameplay intenso.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ./",
+    "dev": "npx serve ./"
+  },
+  "keywords": [
+    "game",
+    "shmup",
+    "atari",
+    "megamania",
+    "arcade",
+    "pixel-art",
+    "javascript"
+  ],
+  "author": "trizvcx",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

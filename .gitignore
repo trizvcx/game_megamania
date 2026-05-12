@@ -1,0 +1,29 @@
+# Build and temporary files
+dist/
+build/
+bin/
+obj/
+out/
+.cache/
+.temp/
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Project specific
+.agents/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
