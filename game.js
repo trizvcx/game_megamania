@@ -1,17 +1,42 @@
 // ===== MEGAMANIA ARCADE REMIX — MAIN ENGINE =====
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
-const GW = 240, GH = 320; // Game internal resolution
-cv.width = GW; cv.height = GH;
+const GW = 240, GH = 320; // Internal game resolution
 
-// Responsive resize
 function resize() {
-    const r = GW / GH, ww = innerWidth, wh = innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+    const ww = window.innerWidth;
+    const wh = window.innerHeight;
+    const gameRatio = GW / GH;
+    const screenRatio = ww / wh;
+
     let w, h;
-    if (ww / wh > r) { h = wh; w = h * r; } else { w = ww; h = w / r; }
-    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    if (screenRatio > gameRatio) {
+        h = wh;
+        w = h * gameRatio;
+    } else {
+        w = ww;
+        h = w / gameRatio;
+    }
+
+    // Set display size
+    cv.style.width = `${w}px`;
+    cv.style.height = `${h}px`;
+
+    // Set actual canvas size for high resolution
+    cv.width = w * dpr;
+    cv.height = h * dpr;
+
+    // Scale context to match game resolution
+    ctx.scale(w * dpr / GW, h * dpr / GH);
+
+    // Ensure crisp pixel art
+    ctx.imageSmoothingEnabled = false;
+    ctx.webkitImageSmoothingEnabled = false;
+    ctx.mozImageSmoothingEnabled = false;
 }
-resize(); addEventListener('resize', resize);
+resize();
+window.addEventListener('resize', resize);
 
 // ===== STATE =====
 let state = 'menu'; // menu, playing, paused, transition, gameover
@@ -78,15 +103,20 @@ function updEnemies(dt) {
         if (!e.alive) return;
         alive++;
         e.ph += dt * zs;
-        // Zigzag + clamp to screen
+        // Zigzag + clamp to screen (leave a small margin)
         let nx = e.bx + Math.sin(e.ph) * za;
-        nx = Math.max(e.w / 2 + 2, Math.min(GW - e.w / 2 - 2, nx));
+        const hw = e.w / 2;
+        nx = Math.max(hw + 4, Math.min(GW - hw - 4, nx));
         e.x = nx;
+        
         e.by += ds * dt;
         e.y = e.by + Math.cos(e.ph * 0.6) * 3;
-        // Clamp Y — loop back to top
-        if (e.by > GH - 45) e.by = -15;
-        // Player collision
+        
+        // Loop back to top but stay below HUD and above fuel bar
+        const HUD_BOTTOM = 30;
+        const FUEL_TOP = GH - 40;
+        if (e.by > FUEL_TOP) e.by = HUD_BOTTOM;
+
         if (boxHit(e.x - e.w/2, e.y - e.h/2, e.w, e.h, P.x - 7, P.y - 6, 14, 12)) {
             hitPlayer(); e.alive = false;
         }
